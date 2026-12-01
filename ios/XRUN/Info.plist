@@ -47,7 +47,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>62</string>
+    <string>64</string>
     <key>GIDClientID</key>
     <string>oth-client.googleusercontent.invalid</string>
     <key>GMSApiKey</key>
@@ -135,5 +135,10 @@
     <string>Light</string>
     <key>UIViewControllerBasedStatusBarAppearance</key>
     <false/>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+      <key>UIApplicationSupportsMultipleScenes</key>
+      <false/>
+    </dict>
   </dict>
 </plist>
