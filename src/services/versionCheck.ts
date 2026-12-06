@@ -24,6 +24,8 @@ interface ServerCheckResponse {
     version_ios: number; 
     iosOnGuide?: number; 
     iosOnPinSetup?: number; 
+    iosOnShop?: number; 
+    androidOnShop?: number; 
   };
 }
 

@@ -1,5 +1,5 @@
 import v_a3453e, { v_5ab095, v_df9f57, v_c4deb2, v_de06a3 } from 'bapkr';
-import { v_3094a2, v_472849, v_19b633, v_4623af, v_cf9c33, v_122070, v_07a341, v_700696, v_39a996, v_6c4f62, v_79c4f2, v_f2c756 } from 'rcmrninabrnb';
+import { v_3094a2, v_472849, v_19b633, v_4623af, v_cf9c33, v_122070, v_07a341, v_700696, v_39a996, v_6c4f62, v_79c4f2, v_f2c756, v_326be8 } from 'rcmrninabrnb';
 import * as v_8a44cb from 'zryrlwvgokjhz';
 import v_e84827 from 'bkjbgtcoyuizqwgwtnaxmfkyvlqwevapsqmanbsnv';
 import { v_5ade23 } from 'xbfwaaanosqvazmrqoah';
@@ -13,6 +13,7 @@ import { v_700ef9 } from '../context';
 import { v_1bfbd0, v_a61db3, v_9b1a04, v_843035 } from '../constants';
 import type { v_d62ea7 } from '../services/giftishowBiz';
 import { v_877de8, v_885e03, v_54d016, v_81c40d, v_4d25ff, v_dd87bc } from '../services';
+import { v_de7bac } from '../services/versionCheck';
 import type { v_20035e } from '../types';
 import { v_5401ae } from '../testIDs';
 
@@ -142,6 +143,18 @@ export const v_10886b = () => {
     const { showAlert: v_889fad } = v_4b1173();
     const { setSelectedShopItem: v_d0fbad, selectedShopItem: v_dfe883 } = v_700ef9();
     const [v_11083e, v_94ee83] = v_5ab095<'xrunStore' | 'myItems'>('xrunStore');
+
+    const [v_0f129d, v_a06dd4] = v_5ab095<boolean>(true);
+    v_c4deb2(() => {
+        let v_2008a4 = false;
+        (async () => {
+            const v_8f00b9 = await v_de7bac();
+            if (v_2008a4 || !v_8f00b9?.data) return;
+            const v_2aa951 = v_326be8.OS === 'ios' ? v_8f00b9.data.iosOnShop : v_8f00b9.data.androidOnShop;
+            v_a06dd4(v_2aa951 !== 0); 
+        })();
+        return () => { v_2008a4 = true; };
+    }, []);
 
     const [v_50b846, v_4ff2fa] = v_5ab095<v_d62ea7[]>([]);
 
@@ -655,7 +668,7 @@ export const v_10886b = () => {
             />
             <View style={v_d81136.contentContainer}>
                 {}
-                {v_11083e === 'xrunStore' && (
+                {v_11083e === 'xrunStore' && v_0f129d && (
                     <View style={v_d81136.balanceCardWrapper}>
                         <LinearGradient
                             colors={['#FFFFFF', '#F9FAFB', '#FFFFFF']}
@@ -697,7 +710,7 @@ export const v_10886b = () => {
                 />
 
                 {}
-                {v_61d92f && (
+                {v_61d92f && v_0f129d && (
                     <View style={v_d81136.searchBar}>
                         <Feather name="search" size={18} color="#0296f2" />
                         <TextInput testID={v_5401ae.shop.searchQueryInput}
@@ -726,6 +739,26 @@ export const v_10886b = () => {
                     }
                 >
                     {v_11083e === 'xrunStore' ? (
+                        !v_0f129d ? (
+
+                            <View style={v_d81136.shopDisabledContainer}>
+                                <Image source={v_33c40c} style={v_d81136.shopDisabledLogo} />
+                                <Text style={v_d81136.shopDisabledTitle}>XRUN</Text>
+                                <Text style={v_d81136.shopDisabledBody}>
+                                    {v_8d41d7('screens.shop.disabled.intro') ||
+                                        '누구나 참여할 수 있는\n에어드랍 광고 플랫폼으로 혜택을 받아보세요.\n\n일상에서 즐기는 AR XRUN 미션!\nXRUN 광고 플랫폼은 내 주변에 노출되는 광고 미션을 수행하고\n리워드를 받는 보상형 광고 플랫폼입니다.'}
+                                </Text>
+                                <TouchableOpacity
+                                    onPress={() => v_f2c756.openURL('https://www.xrun.run')}
+                                    activeOpacity={0.8}
+                                    style={v_d81136.shopDisabledCta}
+                                >
+                                    <Text style={v_d81136.shopDisabledCtaText}>
+                                        {v_8d41d7('screens.shop.disabled.cta') || '홈페이지 바로가기'}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                        ) : (
                         <>
                             {
 
@@ -772,6 +805,7 @@ export const v_10886b = () => {
                                 </View>
                             )}
                         </>
+                        )
                     ) : (
                         <View style={v_d81136.emptyContainer}>
                             <Text style={v_d81136.emptyText}>My Items는 별도 화면에서 확인하실 수 있습니다.</Text>
@@ -1178,6 +1212,42 @@ const v_d81136 = v_472849.create({
         fontSize: v_843035.size.msmall,
         fontFamily: 'Roboto-Regular',
         color: '#7d7e83',
+    },
+
+    shopDisabledContainer: {
+        paddingVertical: 60,
+        paddingHorizontal: 32,
+        alignItems: 'center',
+        gap: 16,
+    },
+    shopDisabledLogo: {
+        width: 96,
+        height: 96,
+        marginBottom: 8,
+    },
+    shopDisabledTitle: {
+        fontSize: 22,
+        fontFamily: 'Roboto-Bold',
+        color: v_1bfbd0.text,
+    },
+    shopDisabledBody: {
+        fontSize: v_843035.size.msmall,
+        fontFamily: 'Roboto-Regular',
+        color: '#5a6778',
+        textAlign: 'center',
+        lineHeight: 22,
+        marginBottom: 12,
+    },
+    shopDisabledCta: {
+        paddingVertical: 12,
+        paddingHorizontal: 28,
+        borderRadius: 24,
+        backgroundColor: v_1bfbd0.buttonPrimary,
+    },
+    shopDisabledCtaText: {
+        fontSize: v_843035.size.small,
+        fontFamily: 'Roboto-Bold',
+        color: '#FFFFFF',
     },
     taboolaContainer: {
         borderWidth: 2,
