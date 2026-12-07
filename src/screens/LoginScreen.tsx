@@ -699,6 +699,15 @@ export const v_f4f851 = () => {
     } catch (v_5e9bfe) {
       console.error('[구글 로그인] 오류:', v_5e9bfe);
 
+      try {
+        const { reportCrash: v_bae408 } = await import('../services/crashReporter');
+        v_bae408('google_login_failed', v_5e9bfe, {
+          platform: v_326be8.OS,
+          errorCode: v_5e9bfe?.code ?? null,
+          errorName: v_5e9bfe?.name ?? null,
+        });
+      } catch {  }
+
       await v_889fad(
         v_8d41d7('common.messages.error') || '오류',
         v_8d41d7('screens.login.errors.googleLoginFailed')
