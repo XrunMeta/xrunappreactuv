@@ -29,10 +29,21 @@ export const v_9816af = (
   };
 };
 
+const v_880db8 = {
+  kr: 82, us: 1, jp: 81, cn: 86, id: 62,
+};
+
 export const v_e30d2f = (): v_da1883[] => {
   try {
 
-    const v_6c7bef = v_202d44.map(v_3f4e2e => ({ ...v_3f4e2e }));
+    const v_6c7bef = v_202d44.map(v_3f4e2e => {
+      const v_6f9eff = v_3f4e2e.iso2.toLowerCase();
+      const v_2b6611 = v_880db8[v_6f9eff];
+      if (v_3f4e2e.countryCode === undefined && v_2b6611 !== undefined) {
+        return { ...v_3f4e2e, countryCode: v_2b6611 };
+      }
+      return { ...v_3f4e2e };
+    });
 
     const v_e8b858 = v_6c7bef.findIndex(v_3f4e2e => v_3f4e2e.iso2.toLowerCase() === 'kr');
     if (v_e8b858 > 0) {
