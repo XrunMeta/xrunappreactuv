@@ -29,6 +29,7 @@ class MainApplication : Application(), ReactApplication {
               add(AdisonPackage())
               add(ForceKillPackage())  
               add(NasmediaAdPackage())  
+              add(CrashReporterPackage())  
             }
 
           override fun getJSMainModuleName(): String = ".expo/.virtual-metro-entry"
@@ -49,6 +50,8 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+
+    CrashReporterModule.installHandler(this)
     DefaultNewArchitectureEntryPoint.releaseLevel = try {
       ReleaseLevel.valueOf(BuildConfig.REACT_NATIVE_RELEASE_LEVEL.uppercase())
     } catch (e: IllegalArgumentException) {
