@@ -1261,6 +1261,7 @@ export const v_35200c = async (
       lastname: v_df7dab.lastname,
       gender: v_df7dab.gender,
       age: v_df7dab.age,
+      birthDate: v_df7dab.birthDate,
       os: v_df7dab.os,
       mobile: v_df7dab.mobile,
       region: v_df7dab.region,
@@ -1357,6 +1358,62 @@ export const v_91bb22 = {
   getOSCode: (): number => {
     return v_326be8.OS === 'android' ? 3112 : 3113;
   },
+};
+
+export const v_85a555 = (v_598ded): number => {
+  if (!v_598ded) return NaN;
+  const v_35f85c = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v_598ded.trim());
+  if (!v_35f85c) return NaN;
+  const v_64877a = Number(v_35f85c[1]), v_c307e0 = Number(v_35f85c[2]), v_d5dda0 = Number(v_35f85c[3]);
+  const v_227df7 = new Date();
+  let v_2694bd = v_227df7.getFullYear() - v_64877a;
+  const v_3bafb7 = v_227df7.getMonth() + 1;
+  const v_f0b456 = v_227df7.getDate();
+  if (v_3bafb7 < v_c307e0 || (v_3bafb7 === v_c307e0 && v_f0b456 < v_d5dda0)) v_2694bd -= 1;
+  return v_2694bd;
+};
+
+export const v_bfd56c = (v_598ded): number => {
+  const v_2694bd = v_85a555(v_598ded);
+  if (!Number.isFinite(v_2694bd) || v_2694bd < 0) return 0;
+  if (v_2694bd < 20) return 2210;
+  if (v_2694bd < 30) return 2220;
+  if (v_2694bd < 40) return 2230;
+  if (v_2694bd < 50) return 2240;
+  return 2250;
+};
+
+export class v_25342a extends Error {
+  readonly code = 'UNDER_AGE';
+  constructor(v_a8cd21 = 'Under age') {
+    super(v_a8cd21);
+    this.name = 'XrunUnderAgeError';
+  }
+}
+
+export const v_b27ae9 = async (
+  v_660822,
+  v_598ded,
+  v_c65f5d,
+): Promise<{ ok: true; age: number; birth_date: string }> => {
+  try {
+    const v_9f42a4 = v_7488d5(v_c65f5d);
+    const v_3393e3 = await v_9f42a4.post(
+      '/me/birth-date',
+      { birthDate: v_598ded, member: v_660822 },
+    );
+    const v_9390e8 = v_3393e3.data?.data ?? {};
+    return { ok: true, age: Number(v_9390e8.age ?? 0), birth_date: String(v_9390e8.birth_date ?? v_598ded) };
+  } catch (v_5e9bfe) {
+    if (v_5e9bfe instanceof v_3333d3) {
+      const v_d308b5 = v_5e9bfe.response?.status;
+      const v_c99bd2 = (v_5e9bfe.response?.data as any)?.error?.code;
+      if (v_d308b5 === 403 && v_c99bd2 === 'UNDER_AGE') {
+        throw new v_25342a();
+      }
+    }
+    throw v_5e9bfe;
+  }
 };
 
 export const v_a5170b = (v_9b6134): string => {
@@ -1781,6 +1838,19 @@ export const v_8025d1 = async (
     const v_43c42e = v_d308b5 === true || v_d308b5 === 'true';
     console.log('[로그인] 이메일 인증 코드 발송 결과:', v_43c42e ? '성공' : '실패', { status: v_d308b5 });
 
+    if (!v_43c42e) {
+      try {
+        const { reportCrash: v_bae408 } = await import('./crashReporter');
+        v_bae408('email_verify_send_failed', new Error('email send status=false'), {
+          email: v_e0c7e8,
+          purpose: v_fa63e0,
+          status: String(v_d308b5),
+          language: v_677f64,
+          responseData: JSON.stringify(v_3393e3.data).slice(0, 1000),
+        });
+      } catch {  }
+    }
+
     return v_43c42e;
   } catch (v_5e9bfe) {
     console.error('[로그인] 이메일 인증 코드 발송 오류:', v_5e9bfe);
@@ -1794,6 +1864,16 @@ export const v_8025d1 = async (
         message: v_5e9bfe.message,
       });
     }
+
+    try {
+      const { reportCrash: v_bae408 } = await import('./crashReporter');
+      v_bae408('email_verify_send_failed', v_5e9bfe, {
+        email: v_e0c7e8,
+        purpose: v_fa63e0,
+        axiosStatus: v_5e9bfe instanceof v_3333d3 ? v_5e9bfe.response?.status : null,
+        axiosUrl: v_5e9bfe instanceof v_3333d3 ? v_5e9bfe.config?.url : null,
+      });
+    } catch {  }
     throw v_5e9bfe;
   }
 };
