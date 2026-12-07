@@ -98,6 +98,7 @@ import { v_f095b0, v_e55270 } from './src/services/pangle';
 import { v_563153, v_dd87bc, v_8ee299 } from './src/services';
 import { v_83e499 } from './src/services/googleAuth';
 import { v_122a16 } from './src/services/clickTracker';
+import { v_3a3eff } from './src/services/crashReporter';
 
 let v_09243c = null;
 try {
@@ -125,6 +126,9 @@ import { v_ccfe3c, v_64d35b } from './src/screens/AfterlifeGiftsScreen';
 import { v_92f5e3 } from './src/utils/walletEvents';
 import { v_ef924b } from './src/utils/afterlifeWhitelist';
 import { v_c9b96f } from './src/hooks/useAccountFaceGate';
+
+import { v_90396a } from './src/hooks/useBirthDateGate';
+import v_cb9b4f from './src/screens/BirthDateEntryScreen';
 
 v_2b7a17.setNotificationHandler({
   handleNotification: async () => ({
@@ -540,9 +544,15 @@ const v_c0dbdf = () => {
 
   const v_075310 = v_c9b96f(v_0f0c7b === 'map');
 
+  const v_807f7b = v_90396a(v_0f0c7b === 'map');
+
   v_c4deb2(() => {
     if (v_0f0c7b) v_22de27(v_0f0c7b);
   }, [v_0f0c7b]);
+
+  if (v_0f0c7b === 'map' && !v_807f7b.loading && v_807f7b.needs) {
+    return <BirthDateEntryScreen onDone={v_807f7b.refresh} />;
+  }
 
   if (v_0f0c7b === 'map' && v_075310.needs) {
     const v_5b71e1 = require('./src/screens/face/AccountFaceEnrollScreen').default;
@@ -1156,6 +1166,7 @@ export default function v_6540c3() {
 
   v_c4deb2(() => {
     void v_122a16({ enabled: true });
+    void v_3a3eff();
   }, []);
 
   v_c4deb2(() => {
