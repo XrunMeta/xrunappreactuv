@@ -60,6 +60,31 @@ const v_8d6ec1 = '#ff6b6b';
 
 const v_0712ab = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
+const v_929bb7 = 14;
+
+const v_43142a = (v_64877a, v_35f85c): number => new Date(v_64877a, v_35f85c, 0).getDate();
+const v_b08de6 = (v_64877a, v_35f85c, v_d5dda0): number => {
+  const v_227df7 = new Date();
+  let v_2694bd = v_227df7.getFullYear() - v_64877a;
+  const v_3bafb7 = v_227df7.getMonth() + 1;
+  const v_f0b456 = v_227df7.getDate();
+  if (v_3bafb7 < v_35f85c || (v_3bafb7 === v_35f85c && v_f0b456 < v_d5dda0)) v_2694bd -= 1;
+  return v_2694bd;
+};
+
+const v_315245 = (v_64877a, v_35f85c, v_d5dda0): string =>
+  `${v_64877a.toString().padStart(4, '0')}-${v_35f85c.toString().padStart(2, '0')}-${v_d5dda0.toString().padStart(2, '0')}`;
+
+const v_45651e = (v_64877a, v_35f85c, v_d5dda0): AgeValue => {
+  const v_2694bd = v_b08de6(v_64877a, v_35f85c, v_d5dda0);
+  if (!Number.isFinite(v_2694bd) || v_2694bd < 0) return '0';
+  if (v_2694bd < 20) return '10';
+  if (v_2694bd < 30) return '20';
+  if (v_2694bd < 40) return '30';
+  if (v_2694bd < 50) return '40';
+  return '50+';
+};
+
 type GenderValue = 'male' | 'female' | '0';
 type AgeValue = (typeof v_0c96f7)[number];
 
@@ -107,9 +132,24 @@ export const v_f40fc5 = () => {
   const [v_c3eac4, v_bdc43c] = v_5ab095<GenderValue>(
     (v_d0472c || v_326be8.OS === 'ios') ? '0' : (v_8d7bc8.gender || 'male')
   );
-  const [v_f83808, v_64a312] = v_5ab095<AgeValue>(
-    (v_d0472c || v_326be8.OS === 'ios') ? '0' : (v_8d7bc8.ageRange || '10')
-  );
+
+  const v_beaa93 = (v_fd5f43): { y: number | null; m: number | null; d: number | null } => {
+    if (!v_fd5f43) return { y: null, m: null, d: null };
+    const v_a63110 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v_fd5f43);
+    if (!v_a63110) return { y: null, m: null, d: null };
+    return { y: Number(v_a63110[1]), m: Number(v_a63110[2]), d: Number(v_a63110[3]) };
+  };
+  const v_b7487c = v_beaa93(v_8d7bc8.birthDate ?? null);
+  const [v_a95e84, v_8d7b85] = v_5ab095<number | null>(v_b7487c.y);
+  const [v_cf8101, v_95cc9b] = v_5ab095<number | null>(v_b7487c.m);
+  const [v_379dc9, v_cb8367] = v_5ab095<number | null>(v_b7487c.d);
+
+  const [v_28cfc7, v_3fd068] = v_5ab095<'year' | 'month' | 'day' | null>(null);
+
+  const v_f83808 =
+    v_a95e84 != null && v_cf8101 != null && v_379dc9 != null
+      ? v_45651e(v_a95e84, v_cf8101, v_379dc9)
+      : '0';
   const [v_471e49, v_7f4d53] = v_5ab095(false);
   const [v_68a5a9, v_8e53ad] = v_5ab095(false);
   const [v_e55f34, v_f932c8] = v_5ab095(false);
@@ -600,7 +640,7 @@ export const v_f40fc5 = () => {
           }
 
           v_bdc43c('0');
-          v_64a312('0');
+          v_8d7b85(null); v_95cc9b(null); v_cb8367(null);
 
           if (v_2f2d51) {
 
@@ -626,7 +666,7 @@ export const v_f40fc5 = () => {
 
         if ((v_326be8.OS === 'ios' || v_326be8.OS === 'android') && v_45c706 !== 'true') {
           v_bdc43c('0');
-          v_64a312('0');
+          v_8d7b85(null); v_95cc9b(null); v_cb8367(null);
         }
       } catch (v_5e9bfe) {
         console.error('[회원가입] 소셜 회원가입 모드 확인 실패:', v_5e9bfe);
@@ -730,7 +770,11 @@ export const v_f40fc5 = () => {
       v_fb6bbb(v_8d7bc8.referralEmail);
 
       v_bdc43c(v_600254 ? (v_8d7bc8.gender || '0') : (v_8d7bc8.gender || 'male'));
-      v_64a312(v_600254 ? (v_8d7bc8.ageRange || '0') : (v_8d7bc8.ageRange || '10'));
+
+      const v_b53d24 = v_beaa93(v_8d7bc8.birthDate ?? null);
+      v_8d7b85(v_b53d24.y);
+      v_95cc9b(v_b53d24.m);
+      v_cb8367(v_b53d24.d);
 
       v_7f4d53(false);
       v_8e53ad(false);
@@ -762,6 +806,10 @@ export const v_f40fc5 = () => {
       referralEmail: v_9bf12c,
       gender: v_c3eac4,
       ageRange: v_f83808,
+      birthDate:
+        v_a95e84 != null && v_cf8101 != null && v_379dc9 != null
+          ? v_315245(v_a95e84, v_cf8101, v_379dc9)
+          : null,
       termsAccepted: v_b1f14f,
     });
   }, [
@@ -774,6 +822,9 @@ export const v_f40fc5 = () => {
     v_9bf12c,
     v_c3eac4,
     v_f83808,
+    v_a95e84,
+    v_cf8101,
+    v_379dc9,
     v_b1f14f,
 
   ]);
@@ -867,8 +918,27 @@ export const v_f40fc5 = () => {
         await v_889fad(v_8d41d7('screens.signup.alerts.inputError'), v_8d41d7('screens.signup.errors.genderRequired', { defaultValue: '성별을 선택해주세요.' }));
         return;
       }
-      if (!v_f83808 || v_f83808 === '0') {
-        await v_889fad(v_8d41d7('screens.signup.alerts.inputError'), v_8d41d7('screens.signup.errors.ageRequired', { defaultValue: '연령대를 선택해주세요.' }));
+
+      if (v_a95e84 == null || v_cf8101 == null || v_379dc9 == null) {
+        await v_889fad(
+          v_8d41d7('screens.signup.alerts.inputError'),
+          v_8d41d7('screens.signup.errors.birthDateRequired', { defaultValue: '생년월일을 입력해주세요.' }),
+        );
+        return;
+      }
+      if (v_379dc9 > v_43142a(v_a95e84, v_cf8101)) {
+        await v_889fad(
+          v_8d41d7('screens.signup.alerts.inputError'),
+          v_8d41d7('screens.signup.errors.birthDateInvalid', { defaultValue: '생년월일이 올바르지 않습니다.' }),
+        );
+        return;
+      }
+      const v_c49fef = v_b08de6(v_a95e84, v_cf8101, v_379dc9);
+      if (v_c49fef < v_929bb7) {
+        await v_889fad(
+          v_8d41d7('screens.signup.alerts.inputError'),
+          v_8d41d7('screens.signup.errors.underAge', { defaultValue: '만 14세 이상만 가입할 수 있어요.' }),
+        );
         return;
       }
     }
@@ -999,6 +1069,11 @@ export const v_f40fc5 = () => {
             country: v_6c3a47,
             region: v_94bdf5,
             age: v_91bb22.getAgeCode(v_f83808 || '0'),
+
+            birthDate:
+              v_a95e84 != null && v_cf8101 != null && v_379dc9 != null
+                ? v_315245(v_a95e84, v_cf8101, v_379dc9)
+                : null,
             recommand: v_65bdb1 || 0,
             os: v_91bb22.getOSCode(),
             social_code: 2052, 
@@ -1227,6 +1302,11 @@ export const v_f40fc5 = () => {
           referralMemberId: v_65bdb1,
           gender: v_c3eac4,
           ageRange: v_f83808,
+
+          birthDate:
+            v_a95e84 != null && v_cf8101 != null && v_379dc9 != null
+              ? v_315245(v_a95e84, v_cf8101, v_379dc9)
+              : null,
           isAppleSignupMode: false,
 
           agree_service: v_471e49,
@@ -1297,6 +1377,18 @@ export const v_f40fc5 = () => {
       v_c7ac57();
     }
   };
+
+  const v_7d8cc0 = new Date().getFullYear();
+  const v_294ec5 = v_df9f57(() => {
+    const v_d0c056 = [];
+    for (let v_64877a = v_7d8cc0; v_64877a >= 1910; v_64877a -= 1) v_d0c056.push(v_64877a);
+    return v_d0c056;
+  }, [v_7d8cc0]);
+  const v_b50d00 = v_df9f57(() => Array.from({ length: 12 }, (v_37eab7, v_ebec57) => v_ebec57 + 1), []);
+  const v_780719 = v_df9f57(() => {
+    const v_d2c6bf = v_a95e84 != null && v_cf8101 != null ? v_43142a(v_a95e84, v_cf8101) : 31;
+    return Array.from({ length: v_d2c6bf }, (v_37eab7, v_ebec57) => v_ebec57 + 1);
+  }, [v_a95e84, v_cf8101]);
 
   return (
     <View style={v_d81136.container}>
@@ -1539,36 +1631,56 @@ export const v_f40fc5 = () => {
             </View>
           </View>
 
+          {
+}
           <View style={v_d81136.fieldContainer}>
             <Text style={v_d81136.label}>
-              {v_600254 
-                ? `${v_8d41d7('screens.signup.ageLabel')} (${v_8d41d7('screens.signup.optional') || '선택사항'})`
-                : v_8d41d7('screens.signup.ageLabel')}
+              {v_8d41d7('screens.signup.birthDateLabel', { defaultValue: '생년월일' })}
             </Text>
-            {}
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={v_d81136.ageScrollContent}
-            >
-              {v_a3453e.useMemo(() => {
-                return v_600254
-                  ? v_0c96f7
-                  : v_0c96f7.filter(v_0bd920 => v_0bd920 !== '0');
-              }, [v_600254]).map((v_0bd920, v_a56041, v_09228c) => {
-                const v_26dce6 = v_f83808 === v_0bd920;
-                const v_0d0d82 = v_a56041 === v_09228c.length - 1;
-                return (
-                  <OptionButton
-                    key={v_0bd920}
-                    label={v_0bd920 === '0' ? (v_8d41d7('screens.signup.ageSelect') || '선택') : v_0bd920}
-                    selected={v_26dce6}
-                    onPress={() => v_64a312(v_0bd920)}
-                    style={v_d81136.ageOption}
-                  />
-                );
-              })}
-            </ScrollView>
+            <View style={v_d81136.birthRow}>
+              <TouchableOpacity
+                style={v_d81136.birthPicker}
+                onPress={() => {
+                  v_0e1f26.dismiss();
+                  v_3fd068('year');
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={v_a95e84 != null ? v_d81136.birthPickerValue : v_d81136.birthPickerPlaceholder}>
+                  {v_a95e84 != null ? `${v_a95e84}` : (v_8d41d7('screens.signup.birthYear', { defaultValue: '년' }) as string)}
+                </Text>
+                <Feather name="chevron-down" size={16} color="#8e9bae" />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={v_d81136.birthPicker}
+                onPress={() => {
+                  v_0e1f26.dismiss();
+                  v_3fd068('month');
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={v_cf8101 != null ? v_d81136.birthPickerValue : v_d81136.birthPickerPlaceholder}>
+                  {v_cf8101 != null ? `${v_cf8101}` : (v_8d41d7('screens.signup.birthMonth', { defaultValue: '월' }) as string)}
+                </Text>
+                <Feather name="chevron-down" size={16} color="#8e9bae" />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={v_d81136.birthPicker}
+                onPress={() => {
+                  v_0e1f26.dismiss();
+                  v_3fd068('day');
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={v_379dc9 != null ? v_d81136.birthPickerValue : v_d81136.birthPickerPlaceholder}>
+                  {v_379dc9 != null ? `${v_379dc9}` : (v_8d41d7('screens.signup.birthDay', { defaultValue: '일' }) as string)}
+                </Text>
+                <Feather name="chevron-down" size={16} color="#8e9bae" />
+              </TouchableOpacity>
+            </View>
+            <Text style={v_d81136.birthHint}>
+              {v_8d41d7('screens.signup.birthDateHint', { defaultValue: '만 14세 이상만 가입할 수 있어요.' })}
+            </Text>
           </View>
 
           <FormField
@@ -1830,6 +1942,84 @@ export const v_f40fc5 = () => {
           </View>
         </View>
       </Modal>
+
+      {}
+      <Modal
+        animationType="slide"
+        transparent
+        visible={v_28cfc7 !== null}
+        onRequestClose={() => v_3fd068(null)}
+      >
+        <View style={v_d81136.modalOverlay}>
+          <TouchableOpacity
+            style={v_d81136.modalBackdrop}
+            activeOpacity={1}
+            onPress={() => v_3fd068(null)}
+          />
+          <View style={v_d81136.modalContent}>
+            <View style={v_d81136.modalHeader}>
+              <Text style={v_d81136.modalTitle}>
+                {v_28cfc7 === 'year'
+                  ? (v_8d41d7('screens.signup.birthYearTitle', { defaultValue: '출생 연도' }) as string)
+                  : v_28cfc7 === 'month'
+                    ? (v_8d41d7('screens.signup.birthMonthTitle', { defaultValue: '출생 월' }) as string)
+                    : (v_8d41d7('screens.signup.birthDayTitle', { defaultValue: '출생 일' }) as string)}
+              </Text>
+              <TouchableOpacity onPress={() => v_3fd068(null)}>
+                <Text style={v_d81136.modalCloseButton}>✕</Text>
+              </TouchableOpacity>
+            </View>
+            <FlatList
+              data={
+                v_28cfc7 === 'year'
+                  ? v_294ec5
+                  : v_28cfc7 === 'month'
+                    ? v_b50d00
+                    : v_780719
+              }
+              keyExtractor={(v_f4e98d) => String(v_f4e98d)}
+              renderItem={({ item: v_8c0b26 }) => {
+                const v_587413 =
+                  (v_28cfc7 === 'year' && v_a95e84 === v_8c0b26) ||
+                  (v_28cfc7 === 'month' && v_cf8101 === v_8c0b26) ||
+                  (v_28cfc7 === 'day' && v_379dc9 === v_8c0b26);
+                return (
+                  <TouchableOpacity
+                    style={[v_d81136.birthModalListItem, v_587413 && v_d81136.birthModalListItemSelected]}
+                    onPress={() => {
+                      if (v_28cfc7 === 'year') {
+                        v_8d7b85(v_8c0b26);
+
+                        if (v_cf8101 != null && v_379dc9 != null && v_379dc9 > v_43142a(v_8c0b26, v_cf8101)) {
+                          v_cb8367(null);
+                        }
+                      } else if (v_28cfc7 === 'month') {
+                        v_95cc9b(v_8c0b26);
+                        if (v_a95e84 != null && v_379dc9 != null && v_379dc9 > v_43142a(v_a95e84, v_8c0b26)) {
+                          v_cb8367(null);
+                        }
+                      } else {
+                        v_cb8367(v_8c0b26);
+                      }
+                      v_3fd068(null);
+                    }}
+                    activeOpacity={0.7}
+                  >
+                    <View style={v_d81136.birthModalListInfo}>
+                      <Text style={v_d81136.birthModalListLabel}>{String(v_8c0b26)}</Text>
+                    </View>
+                    {v_587413 ? (
+                      <Feather name="check" size={18} color={v_1bfbd0.buttonPrimary} />
+                    ) : null}
+                  </TouchableOpacity>
+                );
+              }}
+              contentContainerStyle={v_d81136.modalListContent}
+              keyboardShouldPersistTaps="handled"
+            />
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };
@@ -1874,15 +2064,64 @@ const v_d81136 = v_472849.create({
     gap: 8,
     width: '100%',
   },
-  ageScrollContent: {
+
+  birthRow: {
+    flexDirection: 'row',
+    gap: 8,
+    width: '100%',
+    marginTop: 8,
+  },
+  birthPicker: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingRight: 4,
-  },
-  ageOption: {
-    minWidth: 72,
+    justifyContent: 'space-between',
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#dedede',
+    borderRadius: 12,
+    backgroundColor: '#fefefe',
     paddingHorizontal: 16,
+  },
+  birthPickerValue: {
+    fontSize: v_843035.size.medium,
+    lineHeight: 20,
+    color: '#2a2727',
+    fontFamily: 'Roboto-Medium',
+  },
+  birthPickerPlaceholder: {
+    fontSize: v_843035.size.medium,
+    lineHeight: 20,
+    color: '#c4c7d1',
+    fontFamily: 'Roboto-Regular',
+  },
+  birthHint: {
+    marginTop: 6,
+    fontSize: 12,
+    color: '#8e9bae',
+    fontFamily: 'Roboto-Regular',
+  },
+  birthModalListItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderRadius: 16,
+    backgroundColor: '#fff',
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+  },
+  birthModalListItemSelected: {
+    borderColor: v_1bfbd0.buttonPrimary,
+  },
+  birthModalListInfo: {
+    flex: 1,
+  },
+  birthModalListLabel: {
+    fontSize: 15,
+    color: v_1bfbd0.headerText,
+    fontFamily: 'Roboto-Medium',
   },
   eyeButton: {
     height: 24,
