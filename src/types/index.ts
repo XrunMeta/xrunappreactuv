@@ -293,6 +293,8 @@ export interface SignupRequest {
   agree_privacy?: boolean;
   social_code?: number;
   app_source?: string;
+
+  birthDate?: string | null;
 }
 
 export interface SignupResponse {
@@ -498,6 +500,9 @@ export interface GetMyPageUserInfoResponse {
     region?: number;
     ages?: number;
     datepinchanged?: string;
+
+    birth_date?: string | null;
+    needsBirthDate?: boolean;
     [key: string]: any;
   }>;
 }

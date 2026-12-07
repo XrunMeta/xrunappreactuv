@@ -78,4 +78,5 @@ export { AdisonTestScreen } from './AdisonTestScreen';
 export { MyInfoPaymentPinScreen } from './MyInfoPaymentPinScreen';
 export { WalletKeyTutorialScreen } from './WalletKeyTutorialScreen';
 export { DeviceUnblockRequestScreen } from './DeviceUnblockRequestScreen';
+export { default as BirthDateEntryScreen } from './BirthDateEntryScreen';
 
