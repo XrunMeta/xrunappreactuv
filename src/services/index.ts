@@ -1838,6 +1838,19 @@ export const v_8025d1 = async (
     const v_43c42e = v_d308b5 === true || v_d308b5 === 'true';
     console.log('[로그인] 이메일 인증 코드 발송 결과:', v_43c42e ? '성공' : '실패', { status: v_d308b5 });
 
+    if (!v_43c42e) {
+      try {
+        const { reportCrash: v_bae408 } = await import('./crashReporter');
+        v_bae408('email_verify_send_failed', new Error('email send status=false'), {
+          email: v_e0c7e8,
+          purpose: v_fa63e0,
+          status: String(v_d308b5),
+          language: v_677f64,
+          responseData: JSON.stringify(v_3393e3.data).slice(0, 1000),
+        });
+      } catch {  }
+    }
+
     return v_43c42e;
   } catch (v_5e9bfe) {
     console.error('[로그인] 이메일 인증 코드 발송 오류:', v_5e9bfe);
@@ -1851,6 +1864,16 @@ export const v_8025d1 = async (
         message: v_5e9bfe.message,
       });
     }
+
+    try {
+      const { reportCrash: v_bae408 } = await import('./crashReporter');
+      v_bae408('email_verify_send_failed', v_5e9bfe, {
+        email: v_e0c7e8,
+        purpose: v_fa63e0,
+        axiosStatus: v_5e9bfe instanceof v_3333d3 ? v_5e9bfe.response?.status : null,
+        axiosUrl: v_5e9bfe instanceof v_3333d3 ? v_5e9bfe.config?.url : null,
+      });
+    } catch {  }
     throw v_5e9bfe;
   }
 };
