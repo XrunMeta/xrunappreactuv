@@ -384,6 +384,8 @@ export const v_f4f851 = () => {
             }
           } catch (v_9e86fd) {
             console.warn('[로그인] device mismatch OTP 전송 실패:', v_9e86fd);
+
+            await v_889fad(v_8d41d7('screens.emailVerification.alerts.sendFailed'), v_8d41d7('screens.emailVerification.errors.sendFailed'));
             try { await v_e84827.removeItem('pendingDeviceChangeFlow'); } catch {  }
           }
         } else {
@@ -566,6 +568,8 @@ export const v_f4f851 = () => {
               }
             } catch (v_9e86fd) {
               console.warn('[구글 로그인] device mismatch OTP 전송 실패:', v_9e86fd);
+
+              await v_889fad(v_8d41d7('screens.emailVerification.alerts.sendFailed'), v_8d41d7('screens.emailVerification.errors.sendFailed'));
               try { await v_e84827.removeItem('pendingDeviceChangeFlow'); } catch {  }
             }
           } else {
@@ -768,6 +772,9 @@ export const v_f4f851 = () => {
               }
             } catch (v_9e86fd) {
               console.warn('[애플 로그인] device mismatch OTP 전송 실패:', v_9e86fd);
+
+              await v_889fad(v_8d41d7('screens.emailVerification.alerts.sendFailed'), v_8d41d7('screens.emailVerification.errors.sendFailed'));
+              try { await v_e84827.removeItem('pendingDeviceChangeFlow'); } catch {  }
             }
           }
           v_deef62(false);
