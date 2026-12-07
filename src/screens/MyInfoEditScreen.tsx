@@ -1814,7 +1814,7 @@ export const v_cdb169 = () => {
             <View style={v_d81136.fieldContainer}>
               <Text style={v_d81136.label}>{v_8d41d7('screens.myInfoEdit.gender')}</Text>
               {}
-              <View style={[v_d81136.inlineOptions, v_d81136.readOnlyOptions]} pointerEvents="none">
+              <View style={v_d81136.inlineOptions}>
                 {v_798085.map((v_0bd920) => {
                   const v_599a41 = v_c3eac4 === v_0bd920.value;
                   return (
@@ -1822,7 +1822,8 @@ export const v_cdb169 = () => {
                       key={v_0bd920.value}
                       label={v_0bd920.label}
                       selected={v_599a41}
-                      onPress={() => {}}
+                      onPress={() => v_bdc43c(v_0bd920.value)}
+                      disabled={v_e495db}
                     />
                   );
                 })}
