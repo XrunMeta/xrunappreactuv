@@ -138,6 +138,8 @@ export const v_667a00 = () => {
             country: v_6c3a47,
             region: v_94bdf5,
             age: v_91bb22.getAgeCode(v_fad096.ageRange || '0'),
+
+            birthDate: v_fad096.birthDate || null,
             recommand: v_fad096.referralMemberId || 0,
             os: v_91bb22.getOSCode(),
             social_code: v_d0472c ? 2052 : (v_47b466 ? 2051 : undefined), 

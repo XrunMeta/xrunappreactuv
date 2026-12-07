@@ -54,7 +54,9 @@ type AppContextValue = {
     region: string;
     referralEmail: string;
     gender: 'male' | 'female' | '0';
+
     ageRange: '0' | '10' | '20' | '30' | '40' | '50+';
+    birthDate: string | null;
     termsAccepted: boolean;
   };
   setSignupFormData: (data: Partial<AppContextValue['signupFormData']>) => void;
@@ -158,6 +160,7 @@ export const v_4b64f4 = ({ children: v_21f619 }: { children: v_a3453e.ReactNode 
     referralEmail: '',
     gender: 'male',
     ageRange: '10',
+    birthDate: null,
     termsAccepted: true,
   });
   const [v_d0b6d4, v_50d169] = v_5ab095<v_fa3302 | null>(null);
@@ -243,6 +246,7 @@ export const v_4b64f4 = ({ children: v_21f619 }: { children: v_a3453e.ReactNode 
           referralEmail: '',
           gender: 'male',
           ageRange: '10',
+          birthDate: null,
           termsAccepted: true,
         });
       },
