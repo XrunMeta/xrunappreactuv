@@ -45,6 +45,7 @@ export const AdisonOfferwallScreen: v_a3453e.FC = () => {
               v_627d09(v_ef7306.member, {
                 gender: v_ef7306.gender,
                 age: v_ef7306.age,
+                birthDate: (v_ef7306 as any).birth_date ?? null,
               });
             }
           }

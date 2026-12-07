@@ -323,6 +323,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
 
@@ -485,6 +486,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
 
@@ -675,6 +677,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
       await v_e84827.setItem('userSessionToken', v_2ca7e0 || '');
@@ -883,6 +886,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
       await v_e84827.setItem('userSessionToken', v_2ca7e0 || '');
