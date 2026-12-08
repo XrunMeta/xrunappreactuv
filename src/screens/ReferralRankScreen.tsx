@@ -235,14 +235,27 @@ export const v_f57686 = () => {
         <ReferralStatsCard title="">
           <View style={v_d81136.rankCardContent}>
             <View style={v_d81136.rankLeft}>
-              <Text style={v_d81136.rankHelper}>{v_8d41d7('screens.referralRank.myRank')}</Text>
-              <Text style={v_d81136.rankEmail} numberOfLines={1} ellipsizeMode="tail">
+              <Text style={v_d81136.rankHelper} maxFontSizeMultiplier={1.2}>
+                {v_8d41d7('screens.referralRank.myRank')}
+              </Text>
+              <Text
+                style={v_d81136.rankEmail}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+                maxFontSizeMultiplier={1.2}
+              >
                 {v_f4fb5e}
               </Text>
             </View>
             <View style={v_d81136.rankDivider} />
             <View style={v_d81136.rankRight}>
-              <Text style={v_d81136.rankValue}>
+              <Text
+                style={v_d81136.rankValue}
+                maxFontSizeMultiplier={1.2}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+              >
                 {v_ad21d1 !== '-'
                   ? Number(v_ad21d1).toLocaleString('ko-KR', {
                     minimumFractionDigits: 0,
@@ -334,10 +347,8 @@ const v_d81136 = v_472849.create({
   rankCardContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 0,
-    flex: 1,
     justifyContent: 'center',
-    paddingTop: 0,
+    minHeight: 56,
   },
   rankLeft: {
     flex: 1,
