@@ -1,6 +1,7 @@
 export default {
   title: 'Cài đặt',
   closeMembership: 'Đóng tư cách thành viên',
+  openSourceLicenses: 'Giấy phép mã nguồn mở',
   pushNotifications: 'Thông báo đẩy',
   pushNotificationsOn: 'Bật',
   pushNotificationsOff: 'Tắt',

@@ -1,6 +1,7 @@
 export default {
   title: 'Pengaturan',
   closeMembership: 'Tutup Keanggotaan',
+  openSourceLicenses: 'Lisensi Open Source',
   pushNotifications: 'Notifikasi Push',
   pushNotificationsOn: 'Aktif',
   pushNotificationsOff: 'Nonaktif',

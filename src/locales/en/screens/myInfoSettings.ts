@@ -1,6 +1,7 @@
 export default {
   title: 'Setting',
   closeMembership: 'Close Membership',
+  openSourceLicenses: 'Open Source Licenses',
   pushNotifications: 'Push Notifications',
   pushNotificationsOn: 'On',
   pushNotificationsOff: 'Off',
