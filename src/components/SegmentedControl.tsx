@@ -65,9 +65,8 @@ const v_d81136 = v_472849.create({
   },
   optionWrapper: {
     flex: 1,
-    minHeight: 44,
-    paddingHorizontal: 4,
-    paddingVertical: 10,
+
+    minHeight: 40,
     borderRadius: v_9b1a04.small,
     alignItems: 'center',
     justifyContent: 'center',
@@ -88,7 +87,6 @@ const v_d81136 = v_472849.create({
     fontSize: v_843035.size.medium,
     fontFamily: 'Roboto-SemiBold',
     textAlign: 'center',
-    lineHeight: v_843035.size.medium + 4,
   },
   optionLabelActive: {
     color: '#111111',
