@@ -1,6 +1,7 @@
 export default {
   title: '设置',
   closeMembership: '注销会员',
+  openSourceLicenses: '开源许可证',
   pushNotifications: '推送通知',
   pushNotificationsOn: '开启',
   pushNotificationsOff: '关闭',

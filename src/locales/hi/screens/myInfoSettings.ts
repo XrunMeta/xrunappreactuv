@@ -1,6 +1,7 @@
 export default {
   title: 'सेटिंग्स',
   closeMembership: 'सदस्यता बंद करें',
+  openSourceLicenses: 'ओपन सोर्स लाइसेंस',
   pushNotifications: 'पुश सूचनाएं',
   pushNotificationsOn: 'चालू',
   pushNotificationsOff: 'बंद',

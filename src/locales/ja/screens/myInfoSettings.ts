@@ -1,6 +1,7 @@
 export default {
   title: '設定',
   closeMembership: '退会',
+  openSourceLicenses: 'オープンソースライセンス',
   pushNotifications: 'プッシュ通知',
   pushNotificationsOn: 'オン',
   pushNotificationsOff: 'オフ',
