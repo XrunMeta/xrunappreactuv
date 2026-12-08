@@ -52,17 +52,36 @@ export const ReferralStatsCard: v_a3453e.FC<ReferralStatsCardProps> = ({
                     <Ionicons name={v_9ddfab} size={20} color={v_ef160b} />
                   </View>
                 )}
-                <Text testID={v_5401ae.referralStatsCard.titleLabel} style={v_d81136.title}>{v_9f1622}</Text>
+                <Text testID={v_5401ae.referralStatsCard.titleLabel} style={v_d81136.title} maxFontSizeMultiplier={1.2}>
+                  {v_9f1622}
+                </Text>
               </View>
-              {v_dda473 ? <Text style={v_d81136.subtitle}>{v_dda473}</Text> : null}
+              {v_dda473 ? (
+                <Text style={v_d81136.subtitle} maxFontSizeMultiplier={1.2}>{v_dda473}</Text>
+              ) : null}
             </View>
           ) : null}
           {v_21f619 ? (
             v_21f619
           ) : (
             <>
-              {v_3b402b ? <Text style={v_d81136.value}>{v_3b402b}</Text> : null}
-              {v_43fb35 && v_43fb35.trim() ? <Text style={v_d81136.helper}>{v_43fb35}</Text> : null}
+              {}
+              {v_3b402b ? (
+                <Text
+                  style={v_d81136.value}
+                  maxFontSizeMultiplier={1.2}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.7}
+                >
+                  {v_3b402b}
+                </Text>
+              ) : null}
+              {v_43fb35 && v_43fb35.trim() ? (
+                <Text style={v_d81136.helper} maxFontSizeMultiplier={1.2} numberOfLines={2}>
+                  {v_43fb35}
+                </Text>
+              ) : null}
             </>
           )}
         </View>
@@ -79,11 +98,10 @@ const v_d81136 = v_472849.create({
     shadowOpacity: 0.25,
     shadowRadius: 24,
     elevation: 10,
-    height: 140,
+    minHeight: 140,
     overflow: 'hidden',
   },
   gradient: {
-    flex: 1,
     borderRadius: v_9b1a04.medium,
     position: 'relative',
   },
@@ -98,9 +116,9 @@ const v_d81136 = v_472849.create({
   },
   content: {
     paddingHorizontal: 24,
-    paddingVertical: 24,
-    flex: 1,
-    justifyContent: 'space-between',
+    paddingTop: 20,
+    paddingBottom: 20,
+    gap: 6,
     zIndex: 1,
   },
   titleRow: {
