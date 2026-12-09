@@ -65,16 +65,6 @@ public class AppDelegate: ExpoAppDelegate {
 
     requestATTIfNeeded()
 
-    setupPangleSDK()
-
-    #if DEBUG
-    AyetSDK.shared.setDebug(true)
-    #endif
-    AyetSDK.shared.initialize(placementId: 22062, externalIdentifier: "guest")
-
-    AMMediation.shared.initialize(mediaKey: 10407, adunitID: [105809])
-    NSLog("[NasmediaAd] iOS SDK initialized")
-
     let delegate = ReactNativeDelegate()
     let factory = ExpoReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
@@ -94,6 +84,20 @@ public class AppDelegate: ExpoAppDelegate {
 #if canImport(GoogleMaps)
 GMSServices.provideAPIKey("oth-secret")
 #endif
+
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+      guard let self = self else { return }
+
+      self.setupPangleSDK()
+
+      #if DEBUG
+      AyetSDK.shared.setDebug(true)
+      #endif
+      AyetSDK.shared.initialize(placementId: 22062, externalIdentifier: "guest")
+
+      AMMediation.shared.initialize(mediaKey: 10407, adunitID: [105809])
+      NSLog("[AppDelegate] 광고 SDK 지연 초기화 완료 (Pangle/Ayet/Nasmedia)")
+    }
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
