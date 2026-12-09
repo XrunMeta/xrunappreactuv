@@ -124,7 +124,17 @@ export interface AdisonBindUserDataInput {
   age?: number | string | null;
 
   birthYear?: number | null;
+
+  birthDate?: string | null;
 }
+
+const v_d79825 = (v_598ded): number => {
+  if (typeof v_598ded !== 'string') return 0;
+  const v_35f85c = /^(\d{4})-\d{2}-\d{2}$/.exec(v_598ded.trim());
+  if (!v_35f85c) return 0;
+  const v_64877a = Number(v_35f85c[1]);
+  return Number.isFinite(v_64877a) && v_64877a >= 1900 && v_64877a <= new Date().getFullYear() ? v_64877a : 0;
+};
 
 const v_328503 = (v_717992, v_0c8987): void => {
   const v_c9c489 = v_e4a763();
@@ -164,10 +174,13 @@ export const v_627d09 = (
 
   if (v_ef7306) {
     const v_c3eac4 = v_dc137f(v_ef7306.gender);
+    const v_23b848 = v_d79825(v_ef7306.birthDate);
     const v_a95e84 =
-      v_ef7306.birthYear && v_ef7306.birthYear > 0
-        ? v_ef7306.birthYear
-        : v_950423(v_ef7306.age);
+      v_23b848 > 0
+        ? v_23b848
+        : v_ef7306.birthYear && v_ef7306.birthYear > 0
+          ? v_ef7306.birthYear
+          : v_950423(v_ef7306.age);
     if (v_c3eac4 || v_a95e84 > 0) {
       try {
         v_37118b!.setTargeting(v_a95e84, v_c3eac4);

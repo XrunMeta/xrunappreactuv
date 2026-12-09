@@ -323,6 +323,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
 
@@ -383,6 +384,8 @@ export const v_f4f851 = () => {
             }
           } catch (v_9e86fd) {
             console.warn('[로그인] device mismatch OTP 전송 실패:', v_9e86fd);
+
+            await v_889fad(v_8d41d7('screens.emailVerification.alerts.sendFailed'), v_8d41d7('screens.emailVerification.errors.sendFailed'));
             try { await v_e84827.removeItem('pendingDeviceChangeFlow'); } catch {  }
           }
         } else {
@@ -485,6 +488,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
 
@@ -564,6 +568,8 @@ export const v_f4f851 = () => {
               }
             } catch (v_9e86fd) {
               console.warn('[구글 로그인] device mismatch OTP 전송 실패:', v_9e86fd);
+
+              await v_889fad(v_8d41d7('screens.emailVerification.alerts.sendFailed'), v_8d41d7('screens.emailVerification.errors.sendFailed'));
               try { await v_e84827.removeItem('pendingDeviceChangeFlow'); } catch {  }
             }
           } else {
@@ -675,6 +681,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
       await v_e84827.setItem('userSessionToken', v_2ca7e0 || '');
@@ -695,6 +702,15 @@ export const v_f4f851 = () => {
       await v_211c2c(v_717992, v_e0c7e8);
     } catch (v_5e9bfe) {
       console.error('[구글 로그인] 오류:', v_5e9bfe);
+
+      try {
+        const { reportCrash: v_bae408 } = await import('../services/crashReporter');
+        v_bae408('google_login_failed', v_5e9bfe, {
+          platform: v_326be8.OS,
+          errorCode: v_5e9bfe?.code ?? null,
+          errorName: v_5e9bfe?.name ?? null,
+        });
+      } catch {  }
 
       await v_889fad(
         v_8d41d7('common.messages.error') || '오류',
@@ -756,6 +772,9 @@ export const v_f4f851 = () => {
               }
             } catch (v_9e86fd) {
               console.warn('[애플 로그인] device mismatch OTP 전송 실패:', v_9e86fd);
+
+              await v_889fad(v_8d41d7('screens.emailVerification.alerts.sendFailed'), v_8d41d7('screens.emailVerification.errors.sendFailed'));
+              try { await v_e84827.removeItem('pendingDeviceChangeFlow'); } catch {  }
             }
           }
           v_deef62(false);
@@ -883,6 +902,7 @@ export const v_f4f851 = () => {
         v_627d09(v_ef7306.member, {
           gender: (v_ef7306 as any).gender,
           age: (v_ef7306 as any).age,
+          birthDate: (v_ef7306 as any).birth_date ?? null,
         });
       }
       await v_e84827.setItem('userSessionToken', v_2ca7e0 || '');

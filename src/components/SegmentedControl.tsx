@@ -37,7 +37,12 @@ export const v_b34ce5 = <T extends string>({
             activeOpacity={0.85}
             onPress={() => v_b187d9(v_0bd920.value)}
           >
-            <Text style={[v_d81136.optionLabel, v_26dce6 ? v_d81136.optionLabelActive : v_d81136.optionLabelInactive]}>
+            {}
+            <Text
+              style={[v_d81136.optionLabel, v_26dce6 ? v_d81136.optionLabelActive : v_d81136.optionLabelInactive]}
+              numberOfLines={2}
+              maxFontSizeMultiplier={1.15}
+            >
               {v_0bd920.label}
             </Text>
           </TouchableOpacity>
@@ -50,6 +55,7 @@ export const v_b34ce5 = <T extends string>({
 const v_d81136 = v_472849.create({
   container: {
     flexDirection: 'row',
+    alignItems: 'stretch',
     backgroundColor: '#ebeff5',
     borderWidth: 1,
     borderColor: '#dfe3eb',
@@ -59,7 +65,8 @@ const v_d81136 = v_472849.create({
   },
   optionWrapper: {
     flex: 1,
-    height: 40,
+
+    minHeight: 40,
     borderRadius: v_9b1a04.small,
     alignItems: 'center',
     justifyContent: 'center',
@@ -88,5 +95,3 @@ const v_d81136 = v_472849.create({
     color: '#a3adc2',
   },
 });
-
-

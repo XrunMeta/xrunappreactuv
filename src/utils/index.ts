@@ -158,7 +158,13 @@ export const v_a3bbf0 = async (
 
     try {
       const v_c87b30 = String(v_9c213b?.language || 'ko').toLowerCase();
-      const v_825625 = v_c87b30.startsWith('en') ? 'en' : 'ko'; 
+
+      const v_825625 =
+        v_c87b30.startsWith('zh') ? 'zh' :
+        v_c87b30.startsWith('ja') ? 'ja' :
+        v_c87b30.startsWith('id') ? 'id' :
+        v_c87b30.startsWith('en') ? 'en' :
+        'ko';
       console.log('[shareReferralLink] server fetch lang=', v_825625);
       const { createAxiosInstance: v_7488d5 } = await import('../services');
       const v_c02583 = v_7488d5(v_c65f5d);
