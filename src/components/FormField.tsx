@@ -107,6 +107,7 @@ const v_d81136 = v_472849.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     marginBottom: 8,
   },
   label: {
@@ -114,7 +115,7 @@ const v_d81136 = v_472849.create({
     lineHeight: 24,
     color: '#2a2727',
     fontFamily: 'Roboto-Medium',
-    flexShrink: 1,
+    flexShrink: 0,
   },
   labelRightAccessory: {
     marginLeft: 12,
@@ -137,6 +138,9 @@ const v_d81136 = v_472849.create({
     color: '#2a2727',
     fontFamily: 'Roboto-Medium',
     paddingVertical: 0,
+    paddingLeft: 4,
+    paddingRight: 4,
+    textAlign: 'left',
   },
   leftAccessory: {
     marginRight: 12,

@@ -795,12 +795,14 @@ export const v_a59951 = () => {
                         <View style={v_d81136.productImageContainer}>
                             {}
                             {!v_a12826 && (
-                                <Image
-                                    source={v_6ef3ee}
-                                    style={{ width: '100%', aspectRatio: 1, borderRadius: 16 }}
-                                    resizeMode="cover"
-                                    onError={() => v_aad6d1(true)}
-                                />
+                                <View style={v_d81136.productImageWrapper}>
+                                    <Image
+                                        source={v_6ef3ee}
+                                        style={v_d81136.productImage}
+                                        resizeMode="contain"
+                                        onError={() => v_aad6d1(true)}
+                                    />
+                                </View>
                             )}
                         </View>
                         {}
@@ -1538,6 +1540,8 @@ const v_d81136 = v_472849.create({
     productImageContainer: {
         marginBottom: 16,
         alignItems: 'center',
+        width: '100%',
+        overflow: 'hidden',
     },
     productImageWrapper: {
         width: '100%',
