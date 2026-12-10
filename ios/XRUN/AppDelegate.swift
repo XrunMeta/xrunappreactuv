@@ -122,7 +122,7 @@ GMSServices.provideAPIKey("oth-secret")
     return super.application(application, continue: userActivity, restorationHandler: restorationHandler) || result
   }
 
-  public override func application(
+  public func application(
     _ application: UIApplication,
     configurationForConnecting connectingSceneSession: UISceneSession,
     options: UIScene.ConnectionOptions
