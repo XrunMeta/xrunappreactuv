@@ -57,7 +57,7 @@ export const v_54d331 = () => {
 
   const v_c57acf = ({ item: v_8c0b26 }: { item: TutorialItem }) => (
     <View style={v_d81136.tutorialItem}>
-      <Text style={v_d81136.tutorialText}>{v_8c0b26.text}</Text>
+      <Text style={v_d81136.tutorialText} textBreakStrategy="balanced">{v_8c0b26.text}</Text>
       <Image source={v_8c0b26.image} style={v_d81136.tutorialImage} resizeMode="contain" />
     </View>
   );
@@ -145,7 +145,6 @@ const v_d81136 = v_472849.create({
     color: '#333333',
     textAlign: 'center',
     marginBottom: v_9b1a04.large,
-    paddingHorizontal: v_9b1a04.large,
     lineHeight: v_843035.size.xlarge * 1.4,
   },
   tutorialImage: {

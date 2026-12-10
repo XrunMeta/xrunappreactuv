@@ -76,7 +76,7 @@
       "associatedDomains": [
         "applinks:www.xrun.run"
       ],
-      "buildNumber": "67",
+      "buildNumber": "69",
       "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
