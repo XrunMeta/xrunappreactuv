@@ -5,6 +5,7 @@ import PAGAdSDK
 import AyetSDK
 import AppTrackingTransparency
 import AdSupport
+import UIKit
 
 import AdMixerMediation
 
@@ -119,6 +120,31 @@ GMSServices.provideAPIKey("oth-secret")
     AppsFlyerAttribution.shared().continue(userActivity, restorationHandler: nil)
     let result = RCTLinkingManager.application(application, continue: userActivity, restorationHandler: restorationHandler)
     return super.application(application, continue: userActivity, restorationHandler: restorationHandler) || result
+  }
+
+  public override func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let config = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+    config.delegateClass = SceneDelegate.self
+    return config
+  }
+}
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
+
+  func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+    guard let windowScene = scene as? UIWindowScene else { return }
+    if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+       let appWindow = appDelegate.window {
+      appWindow.windowScene = windowScene
+      self.window = appWindow
+    } else {
+      self.window = UIWindow(windowScene: windowScene)
+    }
   }
 }
 
