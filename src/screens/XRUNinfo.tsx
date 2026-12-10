@@ -43,7 +43,7 @@ export const v_f7bdb9 = () => {
 
         {}
         <View style={v_d81136.descriptionContainer}>
-          <Text style={v_d81136.description}>
+          <Text style={v_d81136.description} textBreakStrategy="balanced">
             {v_8d41d7('screens.xrunInfo.intro1')}{'\n'}
             {v_8d41d7('screens.xrunInfo.intro2')}{'\n'}
             {'\n'}

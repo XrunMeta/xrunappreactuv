@@ -594,6 +594,11 @@ export const v_10886b = () => {
         const v_f3e29a = v_419eb6 && v_23faa2.has(v_01bee9.id);
         const v_fafc7f = v_f3e29a ? null : v_01bee9.image;
         const v_01a739 = !!v_fafc7f;
+        const v_965a80 = (v_01bee9.title || '').trim();
+        const v_0a3a45 = v_965a80.length > 0 && v_965a80 !== '-';
+        if (!v_01a739 && !v_0a3a45) {
+            return null;
+        }
 
         return (
             <TouchableOpacity testID={v_5401ae.shop.productClick}
@@ -611,7 +616,7 @@ export const v_10886b = () => {
                             source={v_fafc7f as v_07a341}
 
                             style={{ width: '80%', height: '80%', borderRadius: 8, alignSelf: 'center', marginTop: '10%' }}
-                            resizeMode="cover"
+                            resizeMode="contain"
                             onError={() => {
                                 if (v_419eb6) {
                                     v_689f28(v_ba2215 => new Set(v_ba2215).add(v_01bee9.id));
@@ -628,7 +633,7 @@ export const v_10886b = () => {
                 <View style={v_d81136.productInfo}>
                     <Text style={v_d81136.productBrand}>{v_01bee9.brand || (v_01bee9.isIak ? v_8d41d7('screens.shop.iakBrand') : v_8d41d7('screens.shop.giftBrand'))}</Text>
                     <Text testID={v_5401ae.shop.titleLabel} style={v_d81136.productTitle} numberOfLines={2}>
-                        {v_01bee9.title}
+                        {v_0a3a45 ? v_965a80 : ''}
                     </Text>
                     {}
                     <View style={v_d81136.productFooter}>

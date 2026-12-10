@@ -61,15 +61,11 @@ export const Header: v_a3453e.FC<HeaderProps> = ({
   return (
     <View style={[v_d81136.container, { height: v_1e0e1c + 10, paddingTop: v_a3707d }, v_4affe9]}>
       <View style={v_d81136.content}>
-        {v_91b7e0()}
+        <View style={v_d81136.sideLeft}>{v_91b7e0()}</View>
         <View style={v_d81136.titleWrapper} pointerEvents="none">
-          <Text testID={v_5401ae.header.titleLabel} style={v_d81136.title}>{v_9f1622}</Text>
+          <Text testID={v_5401ae.header.titleLabel} style={v_d81136.title} numberOfLines={1}>{v_9f1622}</Text>
         </View>
-        {v_52c3cc ? (
-          <View style={v_d81136.rightComponent}>{v_52c3cc}</View>
-        ) : (
-          <View style={v_d81136.backButtonPlaceholder} />
-        )}
+        <View style={v_d81136.sideRight}>{v_52c3cc}</View>
       </View>
     </View>
   );
@@ -96,7 +92,18 @@ const v_d81136 = v_472849.create({
     alignItems: 'center',
     paddingHorizontal: 25,
     height: '100%',
-    justifyContent: 'space-between',
+  },
+  sideLeft: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+  },
+  sideRight: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
   },
   backButton: {
     width: 40,
@@ -110,22 +117,18 @@ const v_d81136 = v_472849.create({
     width: 40,
     height: 40,
   },
-  rightComponent: {
-    minWidth: 40,
-    height: 40,
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-  },
   titleWrapper: {
-    flex: 1,
+    flexShrink: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 8,
   },
   title: {
     fontSize: v_843035.size.mmedium,
-    fontWeight: '700',
     lineHeight: 22,
     color: v_1bfbd0.headerText,
-    fontFamily: 'Roboto-Bold', 
+
+    fontFamily: 'Roboto-Bold',
     textAlign: 'center',
   },
 });

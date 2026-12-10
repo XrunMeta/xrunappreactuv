@@ -29,7 +29,7 @@ export const ReferralStatsCard: v_a3453e.FC<ReferralStatsCardProps> = ({
   gradientColors: v_291db0 = ['#6366F1', '#8B5CF6', '#A855F7'],
 }) => {
   return (
-    <View style={[v_d81136.card, v_4affe9]}>
+    <View style={[v_d81136.card, { backgroundColor: v_291db0[0] }, v_4affe9]}>
       <LinearGradient
         colors={v_291db0}
         start={{ x: 0, y: 0 }}
@@ -57,7 +57,14 @@ export const ReferralStatsCard: v_a3453e.FC<ReferralStatsCardProps> = ({
                 </Text>
               </View>
               {v_dda473 ? (
-                <Text style={v_d81136.subtitle} maxFontSizeMultiplier={1.2}>{v_dda473}</Text>
+                <Text
+                  style={v_d81136.subtitle}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                  maxFontSizeMultiplier={1.2}
+                >
+                  {v_dda473}
+                </Text>
               ) : null}
             </View>
           ) : null}
@@ -98,7 +105,6 @@ const v_d81136 = v_472849.create({
     shadowOpacity: 0.25,
     shadowRadius: 24,
     elevation: 10,
-    minHeight: 140,
     overflow: 'hidden',
   },
   gradient: {
@@ -125,6 +131,7 @@ const v_d81136 = v_472849.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 8,
   },
 
   subtitleRow: {
@@ -136,6 +143,7 @@ const v_d81136 = v_472849.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    flexShrink: 0,
   },
   iconContainer: {
     width: 32,
@@ -157,6 +165,8 @@ const v_d81136 = v_472849.create({
     letterSpacing: 0.3,
   },
   subtitle: {
+    flexShrink: 1,
+    minWidth: 0,
     fontSize: v_843035.size.xxsmall,
     color: 'rgba(255, 255, 255, 0.85)',
     fontFamily: 'Roboto-Medium',
