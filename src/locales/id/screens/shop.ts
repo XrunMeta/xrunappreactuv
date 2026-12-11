@@ -102,6 +102,10 @@ export default {
       s99: 'Menunggu pengiriman',
     },
   },
+  disabled: {
+    intro: 'Nikmati keuntungan platform iklan airdrop\nyang terbuka untuk semua orang.\n\nNikmati misi AR XRUN dalam keseharian!\nPlatform iklan XRUN adalah platform berbasis hadiah\ntempat Anda mendapatkan hadiah dengan\nmenyelesaikan misi iklan di sekitar Anda.',
+    cta: 'Buka Situs Web',
+  },
 };
 
 
