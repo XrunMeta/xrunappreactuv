@@ -102,6 +102,10 @@ export default {
       s99: 'Chờ gửi',
     },
   },
+  disabled: {
+    intro: 'Trải nghiệm lợi ích của nền tảng quảng cáo airdrop\nmà ai cũng có thể tham gia.\n\nTận hưởng các nhiệm vụ AR XRUN hàng ngày!\nNền tảng quảng cáo XRUN là nền tảng dựa trên phần thưởng\nnơi bạn nhận thưởng bằng cách hoàn thành\ncác nhiệm vụ quảng cáo xung quanh.',
+    cta: 'Truy cập trang web',
+  },
 };
 
 

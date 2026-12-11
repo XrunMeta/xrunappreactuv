@@ -102,6 +102,10 @@ export default {
       s99: 'Pending dispatch',
     },
   },
+  disabled: {
+    intro: 'Join the airdrop advertising platform open to everyone.\n\nEnjoy AR XRUN missions in your daily life!\nXRUN is a reward-based advertising platform\nwhere you earn rewards by completing\nad missions around you.',
+    cta: 'Visit Website',
+  },
 };
 
 
