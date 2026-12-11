@@ -1,7 +1,7 @@
 
 
 import v_a3453e, { v_de06a3, v_c4deb2, v_df9f57, v_e662ae, v_5ab095 } from "bapkr";
-import { v_3094a2, v_19b633, v_472849, v_4623af, v_39a996, v_a2349e, v_d49152 } from "rcmrninabrnb";
+import { v_3094a2, v_19b633, v_472849, v_4623af, v_39a996, v_a2349e, v_d49152, v_326be8, v_405151 } from "rcmrninabrnb";
 import { v_e0068c } from "vvfgtwbmdpbnvhtfbtbgudicfmpscw";
 import v_f595b9, { v_bf60de } from "vpztcxjmsfanunln";
 import { v_e82960, v_0e491a } from "qmmwyqbwrg";
@@ -103,6 +103,8 @@ export default function v_5b71e1({ onDone: v_7b5712 }: { onDone: () => void }) {
   const [v_cb66b4, v_ee9ec1] = v_5ab095(false);
   const [v_5e9bfe, v_3a7d09] = v_5ab095<string | null>(null);
   const [v_26803c, v_807576] = v_5ab095<{ yaw: number; pitch: number } | null>(null);
+
+  const v_d44d9a = v_e662ae(new v_a2349e.Value(0)).current;
 
   const v_4bc1f9 = v_e662ae(0);
   const v_6ba760 = v_e662ae<ShotKey[]>([]);
@@ -275,6 +277,26 @@ export default function v_5b71e1({ onDone: v_7b5712 }: { onDone: () => void }) {
 
   const v_c83285 = v_62f5a9?.shots.length ?? 0;
   const v_1e2ad6 = v_c83285 > 0 && v_f94e64.length >= v_c83285;
+
+  v_c4deb2(() => {
+    if (!v_62f5a9 || v_1e2ad6 || v_cb66b4) return;
+    const v_e86ad8 = Math.min(v_85f251, Math.max(0, v_c83285 - 1));
+    const v_b24339 = v_62f5a9.shots[v_e86ad8];
+    if (!v_b24339) return;
+    const v_9ecdb9 = v_8d41d7(v_7c0430[v_b24339].hintKey, { defaultValue: v_7c0430[v_b24339].hint });
+
+    if (v_326be8.OS === "android") {
+      try { v_405151.show(v_9ecdb9, v_405151.LONG); } catch {  }
+    }
+
+    v_d44d9a.setValue(0);
+    v_a2349e.sequence([
+      v_a2349e.timing(v_d44d9a, { toValue: 1, duration: 200, useNativeDriver: true }),
+      v_a2349e.delay(2500),
+      v_a2349e.timing(v_d44d9a, { toValue: 0, duration: 400, useNativeDriver: true }),
+    ]).start();
+  }, [v_85f251, v_62f5a9, v_1e2ad6, v_cb66b4, v_c83285, v_8d41d7, v_d44d9a]);
+
   v_c4deb2(() => {
     if (!v_1e2ad6 || v_cb66b4 || !v_62f5a9) return;
     v_ee9ec1(true);
@@ -389,6 +411,20 @@ export default function v_5b71e1({ onDone: v_7b5712 }: { onDone: () => void }) {
       </Text>
 
       <Animated.View pointerEvents="none" style={[v_fd5f43.flash, { opacity: v_ac8592 }]} />
+
+      {}
+      {v_5e2db7 && v_62f5a9 ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            v_fd5f43.actionBanner,
+            { top: v_033e14.top + 80, opacity: v_d44d9a },
+          ]}
+        >
+          <Text style={v_fd5f43.actionBannerLabel}>{v_8d41d7(v_abf033.labelKey, { defaultValue: v_abf033.label })}</Text>
+          <Text style={v_fd5f43.actionBannerHint}>{v_8d41d7(v_abf033.hintKey, { defaultValue: v_abf033.hint })}</Text>
+        </Animated.View>
+      ) : null}
     </View>
   );
 }
@@ -436,4 +472,22 @@ const v_fd5f43 = v_472849.create({
     paddingHorizontal: 12,
   },
   flash: { ...v_472849.absoluteFillObject, backgroundColor: v_1bfbd0.white },
+  actionBanner: {
+    position: "absolute",
+    left: 24,
+    right: 24,
+    backgroundColor: "rgba(34, 197, 94, 0.95)",
+    borderRadius: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    alignItems: "center",
+    gap: 4,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 10,
+  },
+  actionBannerLabel: { color: v_1bfbd0.white, fontSize: 20, fontWeight: "800", letterSpacing: 0.3 },
+  actionBannerHint: { color: v_1bfbd0.white, fontSize: 15, fontWeight: "600" },
 });
