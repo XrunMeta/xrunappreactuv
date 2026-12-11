@@ -57,3 +57,17 @@
 -keep class run.xrun.xrunapp.NasmediaAdPackage { *; }
 -keepclassmembers class run.xrun.xrunapp.NasmediaAdModule { *; }
 -keepclassmembers class run.xrun.xrunapp.NasmediaAdPackage { *; }
+
+# 🔥 [2026-12-10] XR-1127 얼굴 등록 중 앱 종료(스토어 4.10.14 · Android release 만) — R8 stripping 방지
+#   증상: crash_js "Exception in HostObject::get for prop 'orientation':
+#         java.lang.NoSuchMethodError: no non-static method Frame.getOrientation()"
+#   원인: 프레임 프로세서는 C++(JSI HostObject) 가 JNI 로 Java 메서드를 호출한다. 자바 쪽 호출자가 없으니
+#         R8 이 "안 쓰는 메서드"로 보고 지움(release 는 enableMinifyInReleaseBuilds=true). dev 빌드는 축소 안 해 재현 안 됨.
+#   대상: JNI 로 불리는 프레임 프로세서 계열 전부 — vision-camera 본체·플러그인(얼굴 검출·리사이즈)·worklets-core·fast-tflite(+ TFLite 런타임)
+-keep class com.mrousavy.camera.** { *; }
+-keep class com.visioncamerafacedetector.** { *; }
+-keep class com.visioncameraresizeplugin.** { *; }
+-keep class com.worklets.** { *; }
+-keep class com.tflite.** { *; }
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**
