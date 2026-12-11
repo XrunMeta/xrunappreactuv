@@ -313,13 +313,11 @@ export const v_18f201 = async (
     try {
       await v_dae2ac.loadRewardedAd(v_819f69);
     } catch (v_95616f) {
+
       if (v_1619e5) {
         await new Promise(v_6f7712 => setTimeout(v_6f7712, 100));
         if (v_1fc80e) return;
-
-        const v_1744b9 = v_95616f instanceof Error ? v_95616f.message : String(v_95616f);
-        console.warn('[Pangle] 보상형 광고 로드 promise reject (이벤트 미수신):', v_1744b9);
-        return;
+        console.warn('[Pangle] 보상형 광고 로드 promise reject (이벤트 미수신, promise error 로 fallback)');
       }
 
       const v_1744b9 = v_95616f instanceof Error ? v_95616f.message : String(v_95616f);
